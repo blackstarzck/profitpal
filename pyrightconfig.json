@@ -1,0 +1,8 @@
+{
+  "include": ["config", "persistence", "main.py"],
+  "extraPaths": ["."],
+  "pythonPlatform": "Windows",
+  "pythonVersion": "3.12",
+  "venvPath": "",
+  "pythonPath": "C:\\Users\\buche\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+}

@@ -1,0 +1,199 @@
+INFO:     Started server process [25560]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     ('127.0.0.1', 51104) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 64088) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 63947) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 60025) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58337) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52264) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 62473) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 60430) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58905) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 52739) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 64010) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 57639) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 49322) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 61390) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 63429) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 51871) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 59454) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 65169) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 51117) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 57143) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 53509) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 60833) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 56969) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 56307) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 62390) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 65120) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 56216) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 54903) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 65459) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52784) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 50582) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58124) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52506) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 60209) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 56398) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 57695) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 61172) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52319) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     ('127.0.0.1', 59862) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection closed
+INFO:     connection open
+INFO:     ('127.0.0.1', 55556) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 62477) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 64096) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58556) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 62489) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58416) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58507) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 62158) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 65079) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 50688) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 51128) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 56194) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 63806) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 64488) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 51526) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 53698) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 54992) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 53192) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 64358) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 56491) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 58967) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 59707) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 54703) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 50297) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52023) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 60474) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
+INFO:     ('127.0.0.1', 54978) - "WebSocket /ws/ticker" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 52803) - "WebSocket /ws/debate" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 59358) - "WebSocket /ws/decisions" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     connection closed
