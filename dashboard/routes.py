@@ -15,6 +15,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api", tags=["dashboard"])
 
 
+@router.get("/health")
+async def health_check() -> dict[str, str]:
+    """Lightweight liveness probe for frontend readiness gating."""
+    return {"status": "ok"}
+
+
 # ---------------------------------------------------------------------------
 # Response models (API-layer only; data models live in persistence.models)
 # ---------------------------------------------------------------------------

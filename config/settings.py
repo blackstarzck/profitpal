@@ -25,7 +25,7 @@ class Settings(BaseSettings):
 
     # --- Google Gemini API ---
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.5-flash-lite"
+    GEMINI_MODEL: str = "gemini-2.0-flash"
 
     # --- CryptoPanic API ---
     CRYPTOPANIC_AUTH_TOKEN: str = ""

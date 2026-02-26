@@ -8,6 +8,7 @@ import logging
 import time
 import uuid
 from dataclasses import dataclass, field
+from typing import Any
 
 from config.settings import Settings
 from persistence.database import Database
@@ -28,6 +29,7 @@ from committee.voting import (
 logger = logging.getLogger(__name__)
 
 _AGENT_LABELS = ["Chart", "News", "Whale"]
+_AGENT_IDS = ["chart_analyst", "news_sentinel", "whale_watcher"]
 
 # Trigger thresholds (§4.1 of system-architecture.md)
 _PRICE_CHANGE_THRESHOLD = 0.02   # ±2 %
@@ -73,6 +75,7 @@ class CommitteeOrchestrator:
         settings: Settings | None = None,
         database: Database | None = None,
         blackboard: Blackboard | None = None,
+        ws_manager: Any = None,
     ) -> None:
         self._settings = settings or Settings()
         self._db = database
@@ -85,8 +88,48 @@ class CommitteeOrchestrator:
         self._whale = WhaleWatcher(self._settings)
         self._chairman = Chairman(self._settings)
 
+        # WebSocket manager for live debate feed (injected from main)
+        self._ws_manager = ws_manager
+
         # Book-keeping for periodic triggers
         self._last_run: dict[str, float] = {}
+
+    # ------------------------------------------------------------------
+    # WebSocket broadcast helpers
+    # ------------------------------------------------------------------
+
+    async def _broadcast_debate(self, agent_id: str, message: str) -> None:
+        """Broadcast a debate message to connected frontend clients."""
+        if self._ws_manager is None:
+            return
+        payload = {
+            "id": uuid.uuid4().hex[:12],
+            "agent": agent_id,
+            "message": message,
+            "timestamp": int(time.time() * 1000),
+        }
+        try:
+            await self._ws_manager.broadcast("debate", payload)
+        except Exception:
+            logger.debug("Debate broadcast failed (no clients?)")
+
+    async def _broadcast_decision(self, symbol: str, decision: ChairmanDecision) -> None:
+        """Broadcast a chairman decision to connected frontend clients."""
+        if self._ws_manager is None:
+            return
+        payload = {
+            "finalAction": decision.final_action,
+            "confidence": decision.confidence,
+            "symbol": symbol,
+            "entryPrice": decision.entry_price,
+            "stopLoss": decision.stop_loss_price,
+            "takeProfit": decision.take_profit_price,
+            "reasoning": decision.reasoning,
+        }
+        try:
+            await self._ws_manager.broadcast("decisions", payload)
+        except Exception:
+            logger.debug("Decision broadcast failed (no clients?)")
 
     # ------------------------------------------------------------------
     # Trigger evaluation
@@ -158,17 +201,38 @@ class CommitteeOrchestrator:
         # Store on blackboard
         await self.blackboard.store_decisions(symbol, agent_decisions)
 
+        # Broadcast initial analyst opinions to frontend
+        for agent_id, ad in zip(_AGENT_IDS, agent_decisions):
+            await self._broadcast_debate(
+                agent_id,
+                f"[{symbol}] {ad.action.upper()} (확신도 {ad.confidence:.0%}) — {ad.reasoning}",
+            )
+
         # ---- Step 2: optional debate round ----
         if should_debate(agent_decisions):
             logger.info("[Debate] Disagreement detected — initiating debate round")
             agent_decisions = await self._run_debate(context, agent_decisions)
             await self.blackboard.store_decisions(symbol, agent_decisions)
+            # Broadcast revised opinions after debate
+            for agent_id, ad in zip(_AGENT_IDS, agent_decisions):
+                await self._broadcast_debate(
+                    agent_id,
+                    f"[재평가] [{symbol}] {ad.action.upper()} (확신도 {ad.confidence:.0%}) — {ad.reasoning}",
+                )
 
         # ---- Step 3: chairman decision (1 RPM) ----
         await self._rpm.wait_if_needed(1)
         self._rpm.record(1)
 
         chairman_decision = await self._chairman.decide(context, agent_decisions)
+
+        # Broadcast chairman's final decision to frontend
+        await self._broadcast_debate(
+            "chairman",
+            f"[최종결정] [{symbol}] {chairman_decision.final_action.upper()} "
+            f"(확신도 {chairman_decision.confidence:.0%}) — {chairman_decision.reasoning}",
+        )
+        await self._broadcast_decision(symbol, chairman_decision)
 
         # ---- Persist ----
         self._last_run[symbol] = time.monotonic()

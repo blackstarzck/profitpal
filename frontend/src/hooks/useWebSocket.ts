@@ -5,6 +5,7 @@ import { useDecisionStore } from '../stores/useDecisionStore';
 
 const INITIAL_DELAY = 2000;
 const MAX_DELAY = 30000;
+const HEALTH_POLL_INTERVAL = 3000;
 
 interface TickerPayload {
   symbol: string;
@@ -78,10 +79,37 @@ function isDecisionPayload(data: unknown): data is DecisionPayload {
   );
 }
 
+/**
+ * Poll the backend until it is reachable.
+ * Vite proxy returns { notReady: true } when backend is down.
+ */
+ async function waitForBackend(cleanupRef: { current: boolean }): Promise<void> {
+  while (!cleanupRef.current) {
+    try {
+      const res = await fetch('/api/portfolio');
+      const body = await res.json();
+      if (!body.notReady) return;
+    } catch {
+      // Network error — backend not reachable yet
+    }
+    await new Promise<void>((resolve) => {
+      const id = setTimeout(resolve, HEALTH_POLL_INTERVAL);
+      const check = setInterval(() => {
+        if (cleanupRef.current) {
+          clearTimeout(id);
+          clearInterval(check);
+          resolve();
+        }
+      }, 200);
+    });
+  }
+}
+
 function createReconnectingSocket(
   url: string,
   onMessage: (data: unknown) => void,
   cleanupRef: { current: boolean },
+  socketsRef: { current: WebSocket[] },
   attempt = 0
 ): WebSocket {
   const ws = new WebSocket(url);
@@ -104,7 +132,10 @@ function createReconnectingSocket(
       const delay = Math.min(INITIAL_DELAY * 2 ** attempt, MAX_DELAY);
       setTimeout(() => {
         if (!cleanupRef.current) {
-          createReconnectingSocket(url, onMessage, cleanupRef, attempt + 1);
+          const newWs = createReconnectingSocket(
+            url, onMessage, cleanupRef, socketsRef, attempt + 1
+          );
+          socketsRef.current.push(newWs);
         }
       }, delay);
     }
@@ -132,45 +163,57 @@ export function useWebSocket(): void {
 
   useEffect(() => {
     cleanupRef.current = false;
+    let cancelled = false;
 
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const host = window.location.host;
+    async function connect() {
+      await waitForBackend(cleanupRef);
+      if (cleanupRef.current || cancelled) return;
 
-    const tickerWs = createReconnectingSocket(
-      `${protocol}//${host}/ws/ticker`,
-      (data) => {
-        if (isTickerBatchPayload(data)) {
-          handlersRef.current.setCoins(data.coins);
-        } else if (isTickerPayload(data)) {
-          handlersRef.current.updateCoin(data.symbol, data);
-        }
-      },
-      cleanupRef
-    );
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const host = window.location.host;
 
-    const debateWs = createReconnectingSocket(
-      `${protocol}//${host}/ws/debate`,
-      (data) => {
-        if (isDebatePayload(data)) {
-          handlersRef.current.addMessage(data);
-        }
-      },
-      cleanupRef
-    );
+      const tickerWs = createReconnectingSocket(
+        `${protocol}//${host}/ws/ticker`,
+        (data) => {
+          if (isTickerBatchPayload(data)) {
+            handlersRef.current.setCoins(data.coins);
+          } else if (isTickerPayload(data)) {
+            handlersRef.current.updateCoin(data.symbol, data);
+          }
+        },
+        cleanupRef,
+        socketsRef
+      );
 
-    const decisionWs = createReconnectingSocket(
-      `${protocol}//${host}/ws/decisions`,
-      (data) => {
-        if (isDecisionPayload(data)) {
-          handlersRef.current.setDecision(data);
-        }
-      },
-      cleanupRef
-    );
+      const debateWs = createReconnectingSocket(
+        `${protocol}//${host}/ws/debate`,
+        (data) => {
+          if (isDebatePayload(data)) {
+            handlersRef.current.addMessage(data);
+          }
+        },
+        cleanupRef,
+        socketsRef
+      );
 
-    socketsRef.current = [tickerWs, debateWs, decisionWs];
+      const decisionWs = createReconnectingSocket(
+        `${protocol}//${host}/ws/decisions`,
+        (data) => {
+          if (isDecisionPayload(data)) {
+            handlersRef.current.setDecision(data);
+          }
+        },
+        cleanupRef,
+        socketsRef
+      );
+
+      socketsRef.current = [tickerWs, debateWs, decisionWs];
+    }
+
+    connect();
 
     return () => {
+      cancelled = true;
       cleanupRef.current = true;
       socketsRef.current.forEach((ws) => ws.close());
       socketsRef.current = [];

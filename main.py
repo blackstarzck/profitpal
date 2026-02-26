@@ -54,8 +54,17 @@ async def _committee_loop(
     """Periodic committee analysis loop."""
     settings = orchestrator._settings
     interval = settings.CANDLE_INTERVAL * 60  # minutes → seconds
+    SHORT_RETRY = 30  # seconds — retry quickly when blackboard has no data yet
+
+    # Give ticker stream time to populate the blackboard before first run
+    logger.info("Committee loop: waiting 30s for initial ticker data...")
+    try:
+        await asyncio.sleep(SHORT_RETRY)
+    except asyncio.CancelledError:
+        return
 
     while not shutdown_event.is_set():
+        ran_any = False
         try:
             symbols = coin_selector.selected_coins
             if not symbols:
@@ -63,6 +72,7 @@ async def _committee_loop(
                 continue
 
             decisions = await orchestrator.process_queue(symbols)
+            ran_any = len(decisions) > 0
 
             for decision in decisions:
                 if decision.final_action == "hold":
@@ -115,8 +125,11 @@ async def _committee_loop(
         except Exception:
             logger.exception("Committee loop error")
 
+        # Use shorter retry if no committee sessions ran (cold-start / no data)
+        sleep_time = interval if ran_any else SHORT_RETRY
+        logger.info("Committee loop: next run in %ds", sleep_time)
         try:
-            await asyncio.sleep(interval)
+            await asyncio.sleep(sleep_time)
         except asyncio.CancelledError:
             break
 
@@ -203,6 +216,7 @@ async def main() -> None:
 
         # --- Phase 5: Dashboard ---
         dashboard_app = create_app(db, blackboard)
+        orchestrator._ws_manager = dashboard_app.state.ws_manager
 
         # --- Start all subsystems ---
         logger.info("서브시스템 시작 중...")
